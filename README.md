@@ -12,6 +12,8 @@ Status: early prototype, not yet on pub.dev.
 
 ## Install
 
+Requires Flutter 3.27 or newer.
+
 Not on pub.dev yet, so add it from GitHub:
 
 ```yaml

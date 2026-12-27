@@ -33,16 +33,17 @@ Future<void> expectMirrored(
   List<Locale>? supportedLocales,
 }) async {
   Widget app(TextDirection direction) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    theme: theme,
-    locale: locale,
-    localizationsDelegates: localizationsDelegates,
-    supportedLocales: supportedLocales ?? [locale ?? const Locale('en', 'US')],
-    // Inside the app, so that localizations cannot override the direction.
-    builder: (context, child) =>
-        Directionality(textDirection: direction, child: child!),
-    home: Material(child: widget),
-  );
+        debugShowCheckedModeBanner: false,
+        theme: theme,
+        locale: locale,
+        localizationsDelegates: localizationsDelegates,
+        supportedLocales:
+            supportedLocales ?? [locale ?? const Locale('en', 'US')],
+        // Inside the app, so that localizations cannot override the direction.
+        builder: (context, child) =>
+            Directionality(textDirection: direction, child: child!),
+        home: Material(child: widget),
+      );
   final ltr = await _layout(tester, app, TextDirection.ltr, ignore, settle);
   final rtl = await _layout(tester, app, TextDirection.rtl, ignore, settle);
   final screenWidth =
@@ -132,9 +133,8 @@ Future<List<_Item>> _layout(
 void _failIfThrown(WidgetTester tester, TextDirection direction) {
   final Object? error = tester.takeException();
   if (error != null) {
-    final way = direction == TextDirection.ltr
-        ? 'left-to-right'
-        : 'right-to-left';
+    final way =
+        direction == TextDirection.ltr ? 'left-to-right' : 'right-to-left';
     fail('The widget threw while rendering $way:\n$error');
   }
 }
@@ -157,8 +157,7 @@ bool _isInvisible(Element element) {
   var invisible = false;
   element.visitAncestorElements((ancestor) {
     final widget = ancestor.widget;
-    invisible =
-        (widget is Opacity && widget.opacity == 0) ||
+    invisible = (widget is Opacity && widget.opacity == 0) ||
         (widget is AnimatedOpacity && widget.opacity == 0) ||
         (widget is FadeTransition && widget.opacity.value == 0) ||
         (widget is Visibility && !widget.visible);

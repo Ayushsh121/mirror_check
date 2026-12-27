@@ -148,9 +148,8 @@ void main() {
           builder: (context) => Row(
             children: [
               SizedBox(
-                width: Directionality.of(context) == TextDirection.rtl
-                    ? 900
-                    : 10,
+                width:
+                    Directionality.of(context) == TextDirection.rtl ? 900 : 10,
               ),
             ],
           ),

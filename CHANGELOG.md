@@ -3,3 +3,4 @@
 * First prototype of `expectMirrored`.
 * Options for theme, locale and localizations.
 * Errors thrown by the widget are reported as the failure.
+* Supports Flutter 3.27 (Dart 3.6) and newer.
