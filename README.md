@@ -8,11 +8,11 @@ or a button does not land in the mirrored position. This catches things such as
 `EdgeInsets.only(left: ...)`, `Alignment.centerLeft`, `Positioned(left: ...)`
 and `TextAlign.left`.
 
-Status: early prototype, not published.
+Status: early prototype, not yet on pub.dev.
 
 ## Install
 
-Not on pub.dev yet. Once the repository is on GitHub:
+Not on pub.dev yet, so add it from GitHub:
 
 ```yaml
 dev_dependencies:
