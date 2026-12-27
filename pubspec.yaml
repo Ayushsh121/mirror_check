@@ -1,6 +1,6 @@
 name: mirror_check
 description: "Test that Flutter layouts mirror correctly between left-to-right and right-to-left."
-version: 0.0.1
+version: 0.0.2
 repository: https://github.com/Ayushsh121/mirror_check
 issue_tracker: https://github.com/Ayushsh121/mirror_check/issues
 topics:

@@ -1,3 +1,7 @@
+## 0.0.2
+
+* Correct the install instructions in the README.
+
 ## 0.0.1
 
 * First prototype of `expectMirrored`.

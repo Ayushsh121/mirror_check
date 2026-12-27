@@ -8,18 +8,14 @@ or a button does not land in the mirrored position. This catches things such as
 `EdgeInsets.only(left: ...)`, `Alignment.centerLeft`, `Positioned(left: ...)`
 and `TextAlign.left`.
 
-Status: early prototype, not yet on pub.dev.
+Status: early prototype.
 
 ## Install
 
 Requires Flutter 3.27 or newer.
 
-Not on pub.dev yet, so add it from GitHub:
-
-```yaml
-dev_dependencies:
-  mirror_check:
-    git: https://github.com/Ayushsh121/mirror_check.git
+```bash
+flutter pub add --dev mirror_check
 ```
 
 ## Use
