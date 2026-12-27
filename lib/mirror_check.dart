@@ -144,7 +144,9 @@ bool _isInvisible(Element element) {
 /// glyphs, so that text pinned to one side of a wide box is still caught.
 Rect? _bounds(RenderBox box) {
   var local = Offset.zero & box.size;
-  if (box is RenderParagraph) {
+  // Cut-off text fills its box, and the ellipsis is not part of the string,
+  // so measuring only the words would leave it out.
+  if (box is RenderParagraph && !box.didExceedMaxLines) {
     // Leave out whitespace: a space at the end of a line hangs off one side,
     // which would make correct text look misplaced.
     final words = RegExp(r'\S+').allMatches(box.text.toPlainText());

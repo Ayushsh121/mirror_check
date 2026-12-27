@@ -156,6 +156,24 @@ final _screens = <String, Widget>{
       Text('Shown'),
     ],
   ),
+  'cut-off text': const SizedBox(
+    width: 120,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          'Inverter installation',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+        Text(
+          'JOB-1006 and a long customer name that runs on and on',
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
+      ],
+    ),
+  ),
   'spinner': const Row(
     children: [CircularProgressIndicator(), Text('Loading')],
   ),
