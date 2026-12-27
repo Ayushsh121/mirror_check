@@ -28,6 +28,19 @@ testWidgets('checkout mirrors', (tester) async {
 });
 ```
 
+Give a screen the theme and translations it needs:
+
+```dart
+await expectMirrored(
+  tester,
+  const CheckoutScreen(),
+  theme: appTheme,
+  locale: const Locale('en'),
+  localizationsDelegates: AppLocalizations.localizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
+);
+```
+
 Skip things that should not flip:
 
 ```dart
@@ -47,8 +60,7 @@ A full example is in `example/mirror_check_example_test.dart`.
 - Whitespace at the ends of text is left out of its position.
 - What is typed inside a `TextField` is not checked, only its labels, hints and
   icons.
-- The widget is placed inside a plain `MaterialApp`. Custom themes,
-  localizations and providers must be wrapped around it by you.
+- Providers and routers must be wrapped around the widget by you.
 - Both passes use the same strings, so it does not test translations.
 - It compares positions only. An arrow icon that should flip but does not is
   not reported.

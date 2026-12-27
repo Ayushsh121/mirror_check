@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mirror_check/mirror_check.dart';
 
@@ -127,5 +128,55 @@ void main() {
       ),
       'different elements',
     );
+  });
+
+  testWidgets('reports the error when the widget throws', (tester) async {
+    await _expectFailure(
+      expectMirrored(
+        tester,
+        Builder(builder: (context) => throw StateError('broken screen')),
+      ),
+      'broken screen',
+    );
+  });
+
+  testWidgets('names the direction that overflows', (tester) async {
+    await _expectFailure(
+      expectMirrored(
+        tester,
+        Builder(
+          builder: (context) => Row(
+            children: [
+              SizedBox(
+                width: Directionality.of(context) == TextDirection.rtl
+                    ? 900
+                    : 10,
+              ),
+            ],
+          ),
+        ),
+      ),
+      'threw while rendering right-to-left',
+    );
+  });
+
+  testWidgets('passes theme and localizations to the widget', (tester) async {
+    const colour = Color(0xFF112233);
+    final seen = <TextDirection>[];
+    await expectMirrored(
+      tester,
+      Builder(
+        builder: (context) {
+          expect(Theme.of(context).primaryColor, colour);
+          expect(Localizations.localeOf(context), const Locale('ar'));
+          seen.add(Directionality.of(context));
+          return const Text('Themed');
+        },
+      ),
+      theme: ThemeData(primaryColor: colour),
+      locale: const Locale('ar'),
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+    );
+    expect(seen, containsAll(TextDirection.values));
   });
 }

@@ -13,6 +13,13 @@ import 'package:flutter_test/flutter_test.dart';
 /// Anything matched by [ignore], and everything inside it, is skipped.
 /// Set [settle] to false for screens with endless animations.
 ///
+/// Pass [theme], [locale], [localizationsDelegates] and [supportedLocales] if
+/// the widget needs them. [locale] does not decide the direction: both
+/// directions are always tried.
+///
+/// If the widget throws while being built or laid out, the check fails with
+/// that error.
+///
 /// Only what is on screen is checked.
 Future<void> expectMirrored(
   WidgetTester tester,
@@ -20,9 +27,24 @@ Future<void> expectMirrored(
   List<Finder> ignore = const [],
   double tolerance = 1.0,
   bool settle = true,
+  ThemeData? theme,
+  Locale? locale,
+  Iterable<LocalizationsDelegate<dynamic>>? localizationsDelegates,
+  List<Locale>? supportedLocales,
 }) async {
-  final ltr = await _layout(tester, widget, TextDirection.ltr, ignore, settle);
-  final rtl = await _layout(tester, widget, TextDirection.rtl, ignore, settle);
+  Widget app(TextDirection direction) => MaterialApp(
+    debugShowCheckedModeBanner: false,
+    theme: theme,
+    locale: locale,
+    localizationsDelegates: localizationsDelegates,
+    supportedLocales: supportedLocales ?? [locale ?? const Locale('en', 'US')],
+    // Inside the app, so that localizations cannot override the direction.
+    builder: (context, child) =>
+        Directionality(textDirection: direction, child: child!),
+    home: Material(child: widget),
+  );
+  final ltr = await _layout(tester, app, TextDirection.ltr, ignore, settle);
+  final rtl = await _layout(tester, app, TextDirection.rtl, ignore, settle);
   final screenWidth =
       tester.view.physicalSize.width / tester.view.devicePixelRatio;
 
@@ -70,23 +92,18 @@ Future<void> expectMirrored(
 
 Future<List<_Item>> _layout(
   WidgetTester tester,
-  Widget widget,
+  Widget Function(TextDirection) app,
   TextDirection direction,
   List<Finder> ignore,
   bool settle,
 ) async {
   // Drop the previous tree so no state carries over between passes.
   await tester.pumpWidget(const SizedBox.shrink());
-  await tester.pumpWidget(
-    MaterialApp(
-      debugShowCheckedModeBanner: false,
-      builder: (context, child) =>
-          Directionality(textDirection: direction, child: child!),
-      home: Material(child: widget),
-    ),
-  );
+  await tester.pumpWidget(app(direction));
+  _failIfThrown(tester, direction);
   if (settle) {
     await tester.pumpAndSettle();
+    _failIfThrown(tester, direction);
   }
 
   final ignored = <Element>{};
@@ -110,6 +127,16 @@ Future<List<_Item>> _layout(
     items.add(_Item(_name(element.widget), rect));
   }
   return items;
+}
+
+void _failIfThrown(WidgetTester tester, TextDirection direction) {
+  final Object? error = tester.takeException();
+  if (error != null) {
+    final way = direction == TextDirection.ltr
+        ? 'left-to-right'
+        : 'right-to-left';
+    fail('The widget threw while rendering $way:\n$error');
+  }
 }
 
 bool _isChecked(Element element) {

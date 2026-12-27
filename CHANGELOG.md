@@ -1,3 +1,5 @@
 ## 0.0.1
 
 * First prototype of `expectMirrored`.
+* Options for theme, locale and localizations.
+* Errors thrown by the widget are reported as the failure.
