@@ -1,3 +1,8 @@
+## 0.0.3
+
+* Rename the example so pub.dev shows it.
+* Silence the `material.dart` deprecation notice from Flutter 3.50.
+
 ## 0.0.2
 
 * Correct the install instructions in the README.

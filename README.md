@@ -49,7 +49,7 @@ await expectMirrored(
 );
 ```
 
-A full example is in `example/mirror_check_example_test.dart`.
+A full example is in [example/mirror_check_example.dart](example/mirror_check_example.dart). Run it with `flutter test example/mirror_check_example.dart`.
 
 ## Limits
 
